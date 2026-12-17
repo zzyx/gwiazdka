@@ -1,6 +1,6 @@
 # Gwiazdki
 
-A family motivation PWA. See `CLAUDE.md` and `CONTEXT.md`.
+A family motivation PWA. See `CLAUDE.md` and `GLOSSARY.md`.
 
 ## Handbook
 
