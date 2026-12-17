@@ -1,6 +1,6 @@
 # Database
 
-How to connect to each Gwiazdki database, what its tables mean, and how to look at the data safely. For the words (Task, Check-off, Approval, Contract…) see [`CONTEXT.md`](../CONTEXT.md); for how the app uses the database see [`architecture.md`](architecture.md).
+How to connect to each Gwiazdki database, what its tables mean, and how to look at the data safely. For the words (Task, Check-off, Approval, Contract…) see [`GLOSSARY.md`](../GLOSSARY.md); for how the app uses the database see [`architecture.md`](architecture.md).
 
 There are three databases, all Supabase Postgres:
 

@@ -1,6 +1,6 @@
 # Architecture
 
-What Gwiazdki is made of and how the parts fit together. For the words (Task, Check-off, Approval, Contract…) see [`CONTEXT.md`](../CONTEXT.md).
+What Gwiazdki is made of and how the parts fit together. For the words (Task, Check-off, Approval, Contract…) see [`GLOSSARY.md`](../GLOSSARY.md).
 
 In one paragraph: a Next.js app on Vercel renders every screen on the server. It talks to Supabase (Auth, Postgres, Storage) with the signed-in person's own session, so **Row Level Security in Postgres is what decides who may see and change what**. The app code mostly reads rows, turns them into screen data with pure functions in `lib/`, and writes through server actions. GitHub Actions run the checks and push database migrations; Vercel builds the app itself.
 
