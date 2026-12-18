@@ -45,8 +45,9 @@ This login can do everything, including closing the project. AWS says that if yo
 
 ## 3. AWS CLI on the Mac
 
-- [ ] Install: `brew install awscli`, then `aws --version` (2.32.0 or later).
-- [ ] Sign in: `aws login --profile gwiazdki-admin`. Enter `eu-north-1` as the region, then pick the `gwiazdki` project in the browser.
+- [x] Install: `brew install awscli`, then `aws --version` (2.32.0 or later).
+- [x] Sign in: `aws login --profile gwiazdki-admin`. Enter `eu-north-1` as the region, then pick the `gwiazdki` project in the browser.
+- [x] Optional: the first sign-in offers to install AWS skills for Claude Code, connect the AWS MCP server, and update the skills automatically. We took the skills and the updates, not the MCP server. The updates add a hook to `~/.claude/settings.json`.
 - [ ] Check it: `aws sts get-caller-identity --profile gwiazdki-admin` shows the project's account ID.
 - [ ] Check the region: `aws configure list --profile gwiazdki-admin` shows `eu-north-1`.
 
