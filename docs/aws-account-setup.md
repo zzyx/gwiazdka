@@ -1,99 +1,94 @@
 # AWS account setup
 
-How the Gwiazdki AWS account was set up, so it can be repeated. Steps are done once, by a person, in the AWS console and in the Mac terminal.
+How the Gwiazdki AWS account was set up, so it can be repeated. Steps are done once, by a person, in the browser and in the Mac terminal.
 
-Status: **draft**. Steps written before the live session. Tick each box as it is done and fix any step that turns out different in the console.
+Status: **draft**. Tick each box as it is done and fix any step that turns out different.
 
-This repo is public. Never write a password, MFA code, access key or recovery code here. Record only *where* something lives (for example "password manager item `AWS root – Gwiazdki`").
+This repo is public. Never write a password, MFA code, access key, recovery code or the 12-digit account ID here. Record only *where* something lives (for example "password manager item `AWS – Gwiazdki`").
+
+## The kind of account we use
+
+AWS has two kinds of sign-up ([comparison](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html)). We use **Sign up for AWS (new)**:
+
+- Everything is managed at <https://settings.aws.com>. The app lives in a *project*, which is an AWS account underneath.
+- There is **no root user**. An AWS Builder ID owns the project and already has administrator access, so there is no IAM Identity Center to set up.
+- AWS picks the region from the contact address and it can't be changed. Ours is **Europe (Stockholm), `eu-north-1`**.
+- AWS adds [security policies we can't edit](https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html). They block other regions, apart from some use of `us-east-1` and `us-west-2`.
+
+If a policy blocks something we need, [advanced features](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html) can be turned on. That needs the Paid plan and can't be undone.
 
 ## 0. Old AWS accounts
 
 You may have AWS accounts from before. Anything still running there can cost money.
 
 - [ ] List the email addresses that might own an old account.
-- [ ] For each, open <https://signin.aws.amazon.com>, choose **Root user**, enter the email, then **Forgot password**. No reset email means no account on that address.
+- [ ] For each, open <https://signin.aws.amazon.com>, choose **Root user**, enter the email, then **Forgot password**. No reset email means there is probably no account on that address.
 - [ ] For each account you get into: open **Billing and Cost Management → Bills** and check the last few months.
 - [ ] If something costs money: delete it, or close the whole account (**Account → Close account**). A closed account can be reopened for 90 days.
 - [ ] Note the result below in "What we found".
 
 ## 1. Create the account
 
-Open <https://portal.aws.amazon.com/billing/signup>.
+- [x] Sign up at <https://signin.aws.amazon.com/signup?request_type=builderId>.
+- [x] Add a payment card. The only card can't be deleted later, only replaced by another.
+- [x] In **Manage projects**, rename "New Project" to `gwiazdki`.
+- [ ] Save the login in your password manager.
 
-- [ ] **Root user email:** use an address only you control and will keep for years. A plus address (`name+aws-gwiazdki@…`) keeps it separate from your other mail.
-- [ ] **Account name:** `gwiazdki`.
-- [ ] Confirm the email code, then set a long root password. Save it in your password manager.
-- [ ] **Contact information:** Personal.
-- [ ] **Payment card:** AWS takes a small temporary charge to check it.
-- [ ] **Phone check:** SMS or call.
-- [ ] **Account plan:** choose **Paid plan**. A Free plan account closes after 6 months unless upgraded, which would put the family's data at risk. The sign-up credits apply to the Paid plan too.
-- [ ] **Support plan:** Basic (free).
+## 2. Turn on MFA
 
-## 2. Lock away the root user
+This login can do everything, including closing the project. AWS says that if you lose every MFA device, the account can't be recovered, so register two.
 
-The root user can do anything, including closing the account. Use it only for the few tasks that need it.
+- [ ] Signed up with Google, Apple, GitHub or Amazon: turn on two-step verification in that account instead, and skip the rest of this step.
+- [ ] Signed up with email and password: open <https://settings.aws.com> → **Manage security and sign-in** → **Security** → **Register device**.
+- [ ] Register a first device (an authenticator app, or Touch ID / passkey).
+- [ ] Register a second one as backup.
 
-- [ ] Sign in as root. Open the account menu (top right) → **Security credentials**.
-- [ ] **Multi-factor authentication → Assign MFA device.** A passkey or an authenticator app. Add a second device as backup if you have one.
-- [ ] Make sure there are **no access keys** for the root user.
-- [ ] Open the account menu → **Account** → **IAM user and role access to Billing information** → **Activate**. Without this the everyday admin can't see costs.
-- [ ] Set the console region to **Europe (Frankfurt) eu-central-1** (top bar).
+## 3. AWS CLI on the Mac
 
-## 3. Everyday admin through IAM Identity Center
+- [ ] Install: `brew install awscli`, then `aws --version` (2.32.0 or later).
+- [ ] Sign in: `aws login --profile gwiazdki-admin`. Enter `eu-north-1` as the region, then pick the `gwiazdki` project in the browser.
+- [ ] Check it: `aws sts get-caller-identity --profile gwiazdki-admin` shows the project's account ID.
+- [ ] Check the region: `aws configure list --profile gwiazdki-admin` shows `eu-north-1`.
 
-Day-to-day work, including the CLI, uses a separate admin user that signs in through the IAM Identity Center access portal.
+The sign-in lasts up to 12 hours. After that, run `aws login --profile gwiazdki-admin` again. Settings are kept in `~/.aws/config` and short-lived tokens in `~/.aws/login/cache/`. Neither goes in the repo.
 
-- [ ] In the console (region Frankfurt), open **IAM Identity Center → Enable**. Accept enabling it with AWS Organizations.
-- [ ] **Users → Add user:** username `misha`, your email, your name. Accept the invitation email and set a password and MFA.
-- [ ] **Permission sets → Create permission set → Predefined → AdministratorAccess.** Session duration 8 hours.
-- [ ] **AWS accounts →** tick the `gwiazdki` account **→ Assign users or groups →** `misha` **→** `AdministratorAccess`.
-- [ ] Copy the **AWS access portal URL** from the Identity Center dashboard (`https://d-…awsapps.com/start`). Save it in your password manager next to the admin login.
-- [ ] Sign out of root. Sign in through the access portal and open the account as `AdministratorAccess`. Check the region is Frankfurt.
+## 4. Check that AWS's policies allow what we need
 
-## 4. Budget alerts
+From reading the policies, none of these is denied. Prove it before building on the account.
 
-Alerts by email if the bill passes 5 or 10 USD in a month.
+- [ ] A GitHub Actions OIDC provider can be created.
+- [ ] `cdk bootstrap` works in `eu-north-1`.
 
-- [ ] **Billing and Cost Management → Budgets → Create budget → Customize → Cost budget.**
-- [ ] Name `gwiazdki-monthly`, period Monthly, recurring, fixed amount **10 USD**.
-- [ ] Alerts, all to your email:
-  - Actual cost at 50% (5 USD).
-  - Actual cost at 100% (10 USD).
-  - Forecasted cost at 100% (10 USD).
-- [ ] **Billing preferences:** turn on **Free Tier usage alerts** with your email.
+GitHub Actions actually signing in through OIDC is proved later, in "Deploy to dev from GitHub Actions" (#92).
 
-The first two budgets in an account are free.
+## 5. Upgrade to the Paid plan
 
-## 5. AWS CLI on the Mac, signed in with SSO
+A Free plan account closes after 6 months or when the credits run out, whichever comes first, and would take the family's data with it. The upgrade can't be undone. Remaining credits are used before the card is charged.
 
-- [ ] Install: `brew install awscli`, then `aws --version` (expect `aws-cli/2.…`).
-- [ ] Run `aws configure sso` and answer:
-  - SSO session name: `gwiazdki`
-  - SSO start URL: the access portal URL from step 3
-  - SSO region: `eu-central-1`
-  - Registration scopes: press Enter for the default
-  - Approve in the browser, then pick the `gwiazdki` account and `AdministratorAccess`
-  - Default client region: `eu-central-1`, output format: `json`
-  - Profile name: `gwiazdki-admin`
-- [ ] Check it works: `aws sts get-caller-identity --profile gwiazdki-admin`. It shows the account ID and an `AWSReservedSSO_AdministratorAccess` role.
-- [ ] Each new day: `aws sso login --profile gwiazdki-admin`.
+- [ ] <https://settings.aws.com> → **Billing** → **Upgrade** → **Get started** → **Upgrade account**.
+- [ ] **Don't set a spend limit.** The minimum is 20 USD, and AWS pauses the project when it is reached, which would stop the app. We use email alerts instead.
 
-The CLI stores the settings in `~/.aws/config` and the short-lived tokens in `~/.aws/sso/cache/`. Neither goes in the repo.
+## 6. Budget alerts
+
+Emails only; they don't stop spending.
+
+- [ ] Create a monthly cost budget `gwiazdki-monthly` of **10 USD** that leaves out credits, so it shows real usage while credits still pay for it.
+- [ ] Email alerts: actual cost at 50% (5 USD), actual cost at 100% (10 USD), forecasted cost at 100% (10 USD).
 
 ## What we found
 
-Fill in during the session. No secrets.
+No secrets.
 
 | Thing | Where it lives / value |
 | --- | --- |
 | Old accounts checked | |
-| Root login and MFA | password manager item: |
-| Admin login and MFA | password manager item: |
-| Access portal URL | password manager item: |
+| Kind of account | Sign up for AWS (new), project `gwiazdki` |
+| Region | `eu-north-1` (Stockholm) |
+| Login and MFA | password manager item: |
 | Account ID | password manager item (kept out of this public repo) |
 | CLI profile | `gwiazdki-admin` in `~/.aws/config` |
-| Budget | `gwiazdki-monthly`, 10 USD, alerts at 5 and 10 |
+| Budget | |
 
 ## Next
 
-The CDK bootstrap and the GitHub Actions OIDC role come later, in "Build the dev environment with CDK" (#91) and "Deploy to dev from GitHub Actions" (#92).
+The dev environment comes in "Build the dev environment with AWS CDK" (#91), and the GitHub Actions role in "Deploy to dev from GitHub Actions" (#92).
