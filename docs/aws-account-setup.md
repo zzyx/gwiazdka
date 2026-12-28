@@ -23,8 +23,8 @@ You may have AWS accounts from before. Anything still running there can cost mon
 
 - [x] List the email addresses that might own an old account.
 - [x] For each, open <https://signin.aws.amazon.com>, choose **Root user**, enter the email, then **Forgot password**. No reset email means there is probably no account on that address.
-- [ ] For each account you get into: open **Billing and Cost Management → Bills** and check the last few months.
-- [ ] If something costs money: delete it, or close the whole account (**Account → Close account**). A closed account can be reopened for 90 days.
+- [x] For each account you get into: open **Billing and Cost Management → Bills** and check the last few months. (None found, so nothing to check.)
+- [x] If something costs money: delete it, or close the whole account (**Account → Close account**). A closed account can be reopened for 90 days. (Nothing to close.)
 - [x] Note the result below in "What we found".
 
 ## 1. Create the account
@@ -38,10 +38,10 @@ You may have AWS accounts from before. Anything still running there can cost mon
 
 This login can do everything, including closing the project. AWS says that if you lose every MFA device, the account can't be recovered, so register two.
 
-- [ ] Signed up with Google, Apple, GitHub or Amazon: turn on two-step verification in that account instead, and skip the rest of this step.
-- [ ] Signed up with email and password: open <https://settings.aws.com> → **Manage security and sign-in** → **Security** → **Register device**.
-- [ ] Register a first device (an authenticator app, or Touch ID / passkey).
-- [ ] Register a second one as backup.
+- [x] Signed up with Google, Apple, GitHub or Amazon: turn on two-step verification in that account instead, and skip the rest of this step. (GitHub two-factor is on, 2026-12-28.)
+- [x] ~~Signed up with email and password~~ (not our case): open <https://settings.aws.com> → **Manage security and sign-in** → **Security** → **Register device**.
+- [x] ~~Register a first device (an authenticator app, or Touch ID / passkey).~~
+- [x] ~~Register a second one as backup.~~
 
 ## 3. AWS CLI on the Mac
 
