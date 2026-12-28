@@ -57,8 +57,8 @@ The sign-in lasts up to 12 hours. After that, run `aws login --profile gwiazdki-
 
 From reading the policies, none of these is denied. Prove it before building on the account.
 
-- [ ] A GitHub Actions OIDC provider can be created.
-- [ ] `cdk bootstrap` works in `eu-north-1`.
+- [x] A GitHub Actions OIDC provider can be created (tested on 2026-12-28, then deleted; #92 creates the real one).
+- [x] `cdk bootstrap` works in `eu-north-1` (2026-12-28). Its `CDKToolkit` stack stays; every CDK deploy needs it.
 
 GitHub Actions actually signing in through OIDC is proved later, in "Deploy to dev from GitHub Actions" (#92).
 
