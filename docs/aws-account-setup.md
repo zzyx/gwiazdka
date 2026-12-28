@@ -67,7 +67,9 @@ GitHub Actions actually signing in through OIDC is proved later, in "Deploy to d
 A Free plan account closes after 6 months or when the credits run out, whichever comes first, and would take the family's data with it. The upgrade can't be undone. Remaining credits are used before the card is charged.
 
 - [x] <https://settings.aws.com> → **Billing** → **Upgrade** → **Get started** → **Upgrade account**.
-- [x] Choose **Set spend limits** and set **20 USD** (the lowest allowed) for the `gwiazdki` project. Leave the early cost controls **off**: they block new Lambda functions, CloudFormation stacks and database clusters about 7 days before the limit, which would break deploys.
+- [x] Choose **Set spend limits** and set **20 USD** (the lowest allowed) for the `gwiazdki` project. There are three optional early cost controls ([docs](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html)), set under **Edit spend limit**:
+  - **Stop new resource launches** (about 7 days before the limit): running things keep running, but nothing new can be created, so deploys fail. Our page shows it without an **Enable** link, which suggests it is on. We left it as it is: it only acts if spending is heading for 20 USD, and the budget texts come well before that.
+  - **Pause idle resources** (about 5 days before) and **Pause top cost drivers** (about 4 days before): **off**. Leave them off; pausing the app's resources is what the limit itself does.
 
 Without a spend limit there is no ceiling on the bill. With one, AWS pauses the project at the limit, so the app goes down until the limit is raised. We chose a short outage over a surprise bill ([spend limits](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html)). The budget alerts in step 6 warn well before 20 USD.
 
@@ -95,7 +97,7 @@ No secrets.
 | Login and MFA | GitHub account; MFA is GitHub's two-factor authentication |
 | Account ID | password manager item (kept out of this public repo) |
 | CLI profile | `gwiazdki-admin` in `~/.aws/config` |
-| Spend limit | 20 USD on project `gwiazdki`, early controls off |
+| Spend limit | 20 USD on project `gwiazdki`; stop new resource launches probably on, the pausing controls off (checked 2026-12-28) |
 | Budget | `gwiazdki-monthly`, 10 USD, credits left out; texts at 5 and 10 USD and on a 10 USD forecast |
 | Alert topic | SNS `gwiazdki-budget-alerts` in `eu-north-1`, SMS to Misha's phone (number in the AWS account only) |
 
