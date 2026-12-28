@@ -1,0 +1,17 @@
+# The repo is public. On top of gitleaks' default rules, block the
+# personal details this project must keep out of it.
+# See docs/agents/aws.md and the guide in docs/aws-account-setup.md.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-account-id"
+description = "12-digit AWS account ID (keep it in the password manager)"
+regex = '''(?:^|[^0-9A-Fa-f-])([0-9]{12})(?:[^0-9A-Fa-f-]|$)'''
+secretGroup = 1
+
+[[rules]]
+id = "polish-phone-number"
+description = "Polish phone number (keep it in the AWS account only)"
+regex = '''\+48[ -]?[0-9]{3}[ -]?[0-9]{3}[ -]?[0-9]{3}'''
