@@ -71,12 +71,17 @@ A Free plan account closes after 6 months or when the credits run out, whichever
 
 Without a spend limit there is no ceiling on the bill. With one, AWS pauses the project at the limit, so the app goes down until the limit is raised. We chose a short outage over a surprise bill ([spend limits](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html)). The budget alerts in step 6 warn well before 20 USD.
 
-## 6. Budget alerts
+## 6. Budget alerts by text message
 
-Emails only; they don't stop spending.
+Texts only; they don't stop spending (the spend limit does). Done from the CLI with the `gwiazdki-admin` profile.
 
-- [ ] Create a monthly cost budget `gwiazdki-monthly` of **10 USD** that leaves out credits, so it shows real usage while credits still pay for it.
-- [ ] Email alerts: actual cost at 50% (5 USD), actual cost at 100% (10 USD), forecasted cost at 100% (10 USD).
+- [x] Verify the phone number in the SMS sandbox (new accounts can only text verified numbers): `aws sns create-sms-sandbox-phone-number --phone-number <number>`, then `aws sns verify-sms-sandbox-phone-number` with the code AWS texts. A Polish number works without renting a sender number.
+- [x] Create the SNS topic `gwiazdki-budget-alerts` in `eu-north-1` and subscribe the phone number by SMS.
+- [x] Add a statement to the topic's default policy that lets `budgets.amazonaws.com` publish, limited to this account (`aws:SourceAccount`, `aws:SourceArn` = `arn:aws:budgets::<account>:*`). A statement naming `arn:aws:iam::<account>:root` is rejected: this kind of account has no root user.
+- [x] Create the monthly cost budget `gwiazdki-monthly` of **10 USD** that leaves out credits (`IncludeCredit: false`), so it shows real usage while credits still pay for it.
+- [x] Alerts to the topic: actual cost over 50% (5 USD), actual cost over 100% (10 USD), forecasted cost over 100% (10 USD).
+
+Texts are capped at 1 USD a month (the SNS default `MonthlySpendLimit`), so the alerts themselves can't run up a bill.
 
 ## What we found
 
@@ -91,7 +96,8 @@ No secrets.
 | Account ID | password manager item (kept out of this public repo) |
 | CLI profile | `gwiazdki-admin` in `~/.aws/config` |
 | Spend limit | 20 USD on project `gwiazdki`, early controls off |
-| Budget | |
+| Budget | `gwiazdki-monthly`, 10 USD, credits left out; texts at 5 and 10 USD and on a 10 USD forecast |
+| Alert topic | SNS `gwiazdki-budget-alerts` in `eu-north-1`, SMS to Misha's phone (number in the AWS account only) |
 
 ## Next
 
