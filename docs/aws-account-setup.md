@@ -21,11 +21,11 @@ If a policy blocks something we need, [advanced features](https://docs.aws.amazo
 
 You may have AWS accounts from before. Anything still running there can cost money.
 
-- [ ] List the email addresses that might own an old account.
-- [ ] For each, open <https://signin.aws.amazon.com>, choose **Root user**, enter the email, then **Forgot password**. No reset email means there is probably no account on that address.
+- [x] List the email addresses that might own an old account.
+- [x] For each, open <https://signin.aws.amazon.com>, choose **Root user**, enter the email, then **Forgot password**. No reset email means there is probably no account on that address.
 - [ ] For each account you get into: open **Billing and Cost Management → Bills** and check the last few months.
 - [ ] If something costs money: delete it, or close the whole account (**Account → Close account**). A closed account can be reopened for 90 days.
-- [ ] Note the result below in "What we found".
+- [x] Note the result below in "What we found".
 
 ## 1. Create the account
 
@@ -82,7 +82,7 @@ No secrets.
 
 | Thing | Where it lives / value |
 | --- | --- |
-| Old accounts checked | |
+| Old accounts checked | none found (2026-12-28) |
 | Kind of account | Sign up for AWS (new), project `gwiazdki` |
 | Region | `eu-north-1` (Stockholm) |
 | Login and MFA | password manager item: |
