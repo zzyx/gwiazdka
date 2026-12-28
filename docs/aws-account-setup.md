@@ -29,10 +29,10 @@ You may have AWS accounts from before. Anything still running there can cost mon
 
 ## 1. Create the account
 
-- [x] Sign up at <https://signin.aws.amazon.com/signup?request_type=builderId>.
+- [x] Sign up at <https://signin.aws.amazon.com/signup?request_type=builderId>. We chose **Continue with GitHub**, so the GitHub account is the AWS login.
 - [x] Add a payment card. The only card can't be deleted later, only replaced by another.
 - [x] In **Manage projects**, rename "New Project" to `gwiazdki`.
-- [ ] Save the login in your password manager.
+- [x] Save the login in your password manager. (Not needed: GitHub is the login.)
 
 ## 2. Turn on MFA
 
@@ -85,7 +85,7 @@ No secrets.
 | Old accounts checked | none found (2026-12-28) |
 | Kind of account | Sign up for AWS (new), project `gwiazdki` |
 | Region | `eu-north-1` (Stockholm) |
-| Login and MFA | password manager item: |
+| Login and MFA | GitHub account; MFA is GitHub's two-factor authentication |
 | Account ID | password manager item (kept out of this public repo) |
 | CLI profile | `gwiazdki-admin` in `~/.aws/config` |
 | Budget | |
