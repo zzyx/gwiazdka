@@ -66,8 +66,8 @@ GitHub Actions actually signing in through OIDC is proved later, in "Deploy to d
 
 A Free plan account closes after 6 months or when the credits run out, whichever comes first, and would take the family's data with it. The upgrade can't be undone. Remaining credits are used before the card is charged.
 
-- [ ] <https://settings.aws.com> → **Billing** → **Upgrade** → **Get started** → **Upgrade account**.
-- [ ] Choose **Set spend limits** and set **20 USD** (the lowest allowed) for the `gwiazdki` project. Leave the early cost controls **off**: they block new Lambda functions, CloudFormation stacks and database clusters about 7 days before the limit, which would break deploys.
+- [x] <https://settings.aws.com> → **Billing** → **Upgrade** → **Get started** → **Upgrade account**.
+- [x] Choose **Set spend limits** and set **20 USD** (the lowest allowed) for the `gwiazdki` project. Leave the early cost controls **off**: they block new Lambda functions, CloudFormation stacks and database clusters about 7 days before the limit, which would break deploys.
 
 Without a spend limit there is no ceiling on the bill. With one, AWS pauses the project at the limit, so the app goes down until the limit is raised. We chose a short outage over a surprise bill ([spend limits](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html)). The budget alerts in step 6 warn well before 20 USD.
 
