@@ -52,7 +52,7 @@ To continue: run `/wayfinder` with map #81.
 - Aurora Serverless v2 can pause at 0 ACU, wakes in about 15 s; 0.5 ACU floor about 44 USD a month.
 
 - No domain: the free CloudFront address.
-- Region: Frankfurt (eu-central-1).
+- Region: Stockholm (eu-north-1). Changed from Frankfurt on 2026-12-18: the new kind of AWS account picks the region from the address and it can't be changed. See `docs/aws-account-setup.md`.
 - One AWS account, two environments: dev (fake data) and prod (the family). No per-PR previews.
 - Local: Postgres in Docker; dev DSQL in AWS is the real check.
 - Next.js standalone in a Docker image with Lambda Web Adapter, behind CloudFront.
