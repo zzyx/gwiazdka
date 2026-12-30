@@ -10,7 +10,7 @@ Issues, including the wayfinder map, live in GitHub Issues on `zzyx/gwiazdka`. S
 
 ### AWS
 
-Before stating what an AWS setting does, or writing anything that touches the AWS account, read `docs/agents/aws.md`.
+Before stating what an AWS setting does, or running or writing anything that touches the AWS account, read `docs/agents/aws.md`.
 
 ### Domain docs
 
